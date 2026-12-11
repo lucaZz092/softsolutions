@@ -1,33 +1,25 @@
 import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Home } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 const NotFound = () => {
   const location = useLocation();
-
   useEffect(() => {
     console.error("404: rota inexistente:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-secondary/20 to-accent/30 px-4">
-      <div className="text-center max-w-md">
-        <p className="text-7xl md:text-8xl font-bold bg-gradient-to-r from-primary to-brand bg-clip-text text-transparent mb-4">
-          404
-        </p>
-        <h1 className="text-2xl font-bold text-foreground mb-2">Página não encontrada</h1>
-        <p className="text-muted-foreground mb-8">
-          O endereço que você tentou acessar não existe ou foi movido.
-        </p>
-        <Button asChild size="lg" className="font-semibold">
-          <a href="/">
-            <Home className="mr-2 h-5 w-5" />
-            Voltar para o início
-          </a>
-        </Button>
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
+      <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div className="relative max-w-md text-center">
+        <p className="font-mono text-sm text-primary">erro 404</p>
+        <h1 className="mt-3 text-h2 text-foreground">Página não encontrada.</h1>
+        <p className="mt-3 text-muted-foreground">O endereço que você tentou acessar não existe ou foi movido.</p>
+        <a href="/" className="btn-primary mt-8">
+          <ArrowLeft /> Voltar para o início
+        </a>
       </div>
-    </div>
+    </main>
   );
 };
 

@@ -12,13 +12,40 @@ export default {
 	theme: {
 		container: {
 			center: true,
-			padding: '2rem',
+			padding: { DEFAULT: '1.25rem', md: '2rem' },
 			screens: {
-				'2xl': '1400px'
+				'2xl': '1240px'
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['"Geist Variable"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+				mono: ['"Geist Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace']
+			},
+			fontSize: {
+				// Escala tipográfica fluida: [tamanho, { altura de linha, espaçamento }]
+				display: ['clamp(2.5rem, 1.6rem + 4vw, 4.5rem)', { lineHeight: '1.02', letterSpacing: '-0.035em', fontWeight: '600' }],
+				h2: ['clamp(1.875rem, 1.4rem + 2vw, 3rem)', { lineHeight: '1.08', letterSpacing: '-0.03em', fontWeight: '600' }],
+				h3: ['1.25rem', { lineHeight: '1.3', letterSpacing: '-0.015em', fontWeight: '600' }],
+				lead: ['clamp(1.0625rem, 1rem + 0.35vw, 1.25rem)', { lineHeight: '1.6' }]
+			},
+			transitionTimingFunction: {
+				'out-expo': 'cubic-bezier(0.2, 0.7, 0.2, 1)'
+			},
+			boxShadow: {
+				sm: 'var(--shadow-sm)',
+				md: 'var(--shadow-md)',
+				lg: 'var(--shadow-lg)'
+			},
 			colors: {
+				cta: {
+					DEFAULT: 'hsl(var(--cta))',
+					hover: 'hsl(var(--cta-hover))',
+					foreground: 'hsl(var(--cta-foreground))'
+				},
+				glow: 'hsl(var(--glow))',
+				success: 'hsl(var(--success))',
+				warning: 'hsl(var(--warning))',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -48,7 +75,6 @@ export default {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))'
 				},
-				brand: 'hsl(var(--blue-secondary))',
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'

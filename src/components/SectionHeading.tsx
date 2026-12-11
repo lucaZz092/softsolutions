@@ -1,15 +1,20 @@
 import Reveal from "@/components/Reveal";
 
 interface SectionHeadingProps {
-  title: string;
+  eyebrow: string;
+  title: React.ReactNode;
   subtitle?: string;
+  id?: string;
 }
 
-/** Cabeçalho padrão e compacto das seções. */
-const SectionHeading = ({ title, subtitle }: SectionHeadingProps) => (
-  <Reveal className="text-center mb-6 sm:mb-8 md:mb-10">
-    <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-2">{title}</h2>
-    {subtitle && <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">{subtitle}</p>}
+/** Cabeçalho padrão das seções: título à esquerda, apoio à direita em telas largas. */
+const SectionHeading = ({ eyebrow, title, subtitle, id }: SectionHeadingProps) => (
+  <Reveal className="mb-8 grid gap-3 md:mb-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-12">
+    <div>
+      <p className="eyebrow mb-4">{eyebrow}</p>
+      <h2 id={id} className="text-h2 text-foreground">{title}</h2>
+    </div>
+    {subtitle && <p className="max-w-md text-base text-muted-foreground lg:justify-self-end">{subtitle}</p>}
   </Reveal>
 );
 

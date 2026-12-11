@@ -1,42 +1,30 @@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import SectionHeading from "@/components/SectionHeading";
 import Reveal from "@/components/Reveal";
-
-const FAQS = [
-  {
-    q: "Quanto custa um site ou sistema?",
-    a: "Depende do escopo e do prazo. Fazemos uma conversa inicial sem compromisso e enviamos um orçamento detalhado e transparente.",
-  },
-  {
-    q: "Em quanto tempo fica pronto?",
-    a: "Varia conforme a complexidade. Após entender o escopo, apresentamos um cronograma com entregas em etapas para você acompanhar.",
-  },
-  {
-    q: "Atendem outras cidades?",
-    a: "Sim. Atendemos todo o Brasil de forma remota, com reuniões por vídeo, e presencialmente em São Paulo.",
-  },
-  {
-    q: "Há suporte depois da entrega?",
-    a: "Sim. Acompanhamos o projeto após a publicação e oferecemos suporte e evolução contínua, conforme a sua necessidade.",
-  },
-];
+import { FAQS } from "@/lib/content";
+import { scrollToId } from "@/lib/siteConfig";
 
 const FAQ = () => (
-  <section id="faq" className="py-12 md:py-14 bg-background">
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-3xl">
-      <SectionHeading title="Dúvidas Frequentes" />
+  <section id="faq" className="section" aria-labelledby="faq-title">
+    <div className="container grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <Reveal>
-        <Accordion type="single" collapsible className="space-y-2">
-          {FAQS.map((item, index) => (
-            <AccordionItem
-              key={item.q}
-              value={`item-${index}`}
-              className="rounded-lg border border-border bg-card px-4"
-            >
-              <AccordionTrigger className="py-3 text-left text-base font-semibold text-card-foreground hover:no-underline">
-                {item.q}
+        <p className="eyebrow mb-4">Dúvidas</p>
+        <h2 id="faq-title" className="text-h2 text-foreground">Perguntas frequentes.</h2>
+        <p className="mt-4 text-muted-foreground">
+          Não achou o que procurava?{" "}
+          <button onClick={() => scrollToId("contact")} className="text-primary underline-offset-4 hover:underline">
+            Fale com a gente
+          </button>
+          .
+        </p>
+      </Reveal>
+      <Reveal delay={80}>
+        <Accordion type="single" collapsible defaultValue="item-0">
+          {FAQS.map((f, i) => (
+            <AccordionItem key={f.q} value={`item-${i}`} className="border-border">
+              <AccordionTrigger className="py-5 text-left text-base font-medium text-foreground hover:no-underline">
+                {f.q}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground">{item.a}</AccordionContent>
+              <AccordionContent className="text-muted-foreground">{f.a}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
