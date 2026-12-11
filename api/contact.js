@@ -23,7 +23,7 @@ export default async function handler(request, response) {
     });
   }
 
-  const { name, email, company, message, website } = request.body || {};
+  const { name, email, company, projectType, message, website } = request.body || {};
 
   // Honeypot: se preenchido, é robô. Responde "sucesso" sem enviar nada.
   if (website) {
@@ -41,6 +41,7 @@ export default async function handler(request, response) {
     !EMAIL_REGEX.test(String(email)) ||
     String(name).length > 100 ||
     String(company || "").length > 100 ||
+    String(projectType || "").length > 60 ||
     String(message).length > 3000
   ) {
     return response.status(400).json({
@@ -76,6 +77,7 @@ export default async function handler(request, response) {
           <p><strong>Nome:</strong> ${escapeHtml(name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(email)}</p>
           ${company ? `<p><strong>Empresa:</strong> ${escapeHtml(company)}</p>` : ""}
+          ${projectType ? `<p><strong>Tipo de projeto:</strong> ${escapeHtml(projectType)}</p>` : ""}
           <h3>Mensagem:</h3>
           <p style="white-space: pre-wrap;">${escapeHtml(message)}</p>
         </div>

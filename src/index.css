@@ -1,119 +1,107 @@
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ==========================================================================
+   DESIGN SYSTEM · SoftSolutions
+   Todos os valores visuais nascem aqui (tokens). Cores SEMPRE em HSL.
+   Tema escuro é o padrão da marca; o claro é uma variação dos mesmos tokens.
+   ========================================================================== */
 
 @layer base {
   :root {
-    --background: 220 20% 98%;
-    --foreground: 213 30% 15%;
+    /* Superfícies e texto (tema claro) */
+    --background: 210 33% 98%;
+    --foreground: 222 30% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 30% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 30% 10%;
+    --muted: 214 30% 94%;
+    --muted-foreground: 218 16% 38%;
+    --border: 214 25% 86%;
+    --input: 214 25% 80%;
 
-    --card: 220 20% 100%;
-    --card-foreground: 213 30% 15%;
+    /* Marca */
+    --primary: 213 94% 36%;            /* links, acentos em texto */
+    --primary-foreground: 0 0% 100%;
+    --cta: 213 94% 36%;                /* fundo do botão principal */
+    --cta-hover: 213 94% 30%;
+    --cta-foreground: 0 0% 100%;
+    --glow: 210 100% 55%;              /* luz ambiente, linhas de conexão */
 
-    --popover: 220 20% 100%;
-    --popover-foreground: 213 30% 15%;
+    --secondary: 214 30% 94%;
+    --secondary-foreground: 222 30% 10%;
+    --accent: 214 30% 92%;
+    --accent-foreground: 222 30% 10%;
 
-    --primary: 213 94% 32%;
-    --primary-foreground: 220 20% 98%;
+    /* Semânticas */
+    --success: 152 60% 32%;
+    --warning: 38 92% 40%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 213 94% 40%;
 
-    --secondary: 210 89% 92%;
-    --secondary-foreground: 213 30% 15%;
-
-    --muted: 210 89% 96%;
-    --muted-foreground: 213 20% 50%;
-
-    --accent: 210 89% 88%;
-    --accent-foreground: 213 30% 15%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 220 20% 98%;
-
-    --border: 210 40% 88%;
-    --input: 210 40% 88%;
-    --ring: 213 94% 32%;
-
+    /* Forma */
     --radius: 0.75rem;
 
-    /* Blue gradient colors for the design */
-    --blue-primary: 213 94% 32%;
-    --blue-secondary: 210 89% 45%;
-    --blue-light: 210 89% 92%;
-    --blue-dark: 213 94% 18%;
+    /* Elevação */
+    --shadow-sm: 0 1px 2px hsl(222 30% 10% / 0.06);
+    --shadow-md: 0 8px 24px -8px hsl(222 30% 10% / 0.12);
+    --shadow-lg: 0 24px 60px -20px hsl(222 30% 10% / 0.2);
 
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--blue-primary)), hsl(var(--blue-secondary)));
-    --gradient-light: linear-gradient(180deg, hsl(var(--blue-light)), hsl(var(--background)));
-
-    /* Shadows */
-    --shadow-elegant: 0 10px 30px -10px hsl(var(--blue-primary) / 0.15);
-    --shadow-contact: 0 20px 50px -15px hsl(var(--blue-primary) / 0.25);
-
-    /* Animations */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Movimento */
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --dur-fast: 150ms;
+    --dur-base: 300ms;
+    --dur-slow: 700ms;
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
   .dark {
-    --background: 213 30% 8%;
-    --foreground: 220 20% 95%;
+    --background: 222 28% 5%;
+    --foreground: 214 20% 94%;
+    --card: 222 24% 8%;
+    --card-foreground: 214 20% 94%;
+    --popover: 222 24% 8%;
+    --popover-foreground: 214 20% 94%;
+    --muted: 222 20% 12%;
+    --muted-foreground: 215 14% 66%;
+    --border: 222 18% 17%;
+    --input: 222 18% 24%;
 
-    --card: 213 30% 10%;
-    --card-foreground: 220 20% 95%;
+    --primary: 210 100% 68%;
+    --primary-foreground: 222 28% 5%;
+    --cta: 212 100% 46%;
+    --cta-hover: 212 100% 54%;
+    --cta-foreground: 0 0% 100%;
+    --glow: 210 100% 60%;
 
-    --popover: 213 30% 10%;
-    --popover-foreground: 220 20% 95%;
+    --secondary: 222 20% 12%;
+    --secondary-foreground: 214 20% 94%;
+    --accent: 222 20% 14%;
+    --accent-foreground: 214 20% 94%;
 
-    --primary: 210 89% 65%;
-    --primary-foreground: 213 30% 8%;
+    --success: 152 55% 52%;
+    --warning: 38 92% 58%;
+    --destructive: 0 75% 62%;
+    --destructive-foreground: 222 28% 5%;
+    --ring: 210 100% 68%;
 
-    --secondary: 213 30% 15%;
-    --secondary-foreground: 220 20% 95%;
+    --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
+    --shadow-md: 0 8px 24px -8px hsl(0 0% 0% / 0.5);
+    --shadow-lg: 0 24px 60px -20px hsl(0 0% 0% / 0.65);
 
-    --muted: 213 30% 15%;
-    --muted-foreground: 213 20% 65%;
-
-    --accent: 213 30% 18%;
-    --accent-foreground: 220 20% 95%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 220 20% 95%;
-
-    --border: 213 30% 18%;
-    --input: 213 30% 18%;
-    --ring: 210 89% 65%;
-
-    /* Dark mode blue colors */
-    --blue-primary: 210 89% 65%;
-    --blue-secondary: 210 89% 45%;
-    --blue-light: 213 30% 18%;
-    --blue-dark: 213 94% 80%;
-
-    /* Dark mode gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--blue-primary)), hsl(var(--blue-secondary)));
-    --gradient-light: linear-gradient(180deg, hsl(var(--blue-light)), hsl(var(--background)));
-
-    /* Dark mode shadows */
-    --shadow-elegant: 0 10px 30px -10px hsl(var(--blue-primary) / 0.25);
-    --shadow-contact: 0 20px 50px -15px hsl(var(--blue-primary) / 0.35);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -130,23 +118,27 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-@layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* altura do header fixo, com folga para as seções */
+    scroll-padding-top: 6rem; /* header fixo + respiro */
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
+    @apply bg-background text-foreground font-sans antialiased;
     min-width: 320px;
     overflow-x: clip;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
 
-  /* Foco visível para navegação por teclado */
+  ::selection {
+    background: hsl(var(--glow) / 0.35);
+  }
+
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
   }
@@ -165,19 +157,124 @@ All colors MUST be HSL.
   }
 }
 
+/* ==========================================================================
+   Componentes reutilizáveis (classes semânticas, sem valores soltos)
+   ========================================================================== */
+@layer components {
+  /* Ritmo vertical das seções */
+  .section {
+    @apply relative pb-14 md:pb-20;
+  }
+
+  /* Rótulo técnico acima dos títulos */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.14em] text-primary;
+  }
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-primary/60;
+  }
+
+  /* Botões */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg px-5 text-sm font-medium transition-all duration-300 ease-out-expo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-60;
+  }
+  .btn svg {
+    @apply h-4 w-4 shrink-0 transition-transform duration-300;
+  }
+  .btn-primary {
+    @apply btn bg-cta text-cta-foreground shadow-md hover:bg-cta-hover active:scale-[0.98];
+    box-shadow: 0 0 0 1px hsl(var(--glow) / 0.35), 0 8px 24px -8px hsl(var(--glow) / 0.55);
+  }
+  .btn-primary:hover svg.arrow {
+    transform: translateX(3px);
+  }
+  .btn-secondary {
+    @apply btn border border-input bg-card/40 text-foreground hover:border-primary/60 hover:bg-card active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-muted-foreground hover:text-foreground;
+  }
+
+  /* Superfície (cartão) com borda sutil */
+  .surface {
+    @apply rounded-2xl border border-border bg-card/70;
+  }
+  .surface-hover {
+    @apply transition-all duration-300 ease-out-expo hover:border-primary/40 hover:bg-card;
+  }
+
+  /* Texto com gradiente discreto (usar só em 1 palavra por título) */
+  .text-gradient {
+    background-image: linear-gradient(100deg, hsl(var(--foreground)) 0%, hsl(var(--primary)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
 @layer utilities {
   .safe-area-fab {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     left: calc(1rem + env(safe-area-inset-left, 0px));
   }
+
+  /* Grade técnica de fundo, esmaecida nas bordas */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--foreground) / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--foreground) / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  }
+
+  /* Luz ambiente */
+  .ambient {
+    background: radial-gradient(closest-side, hsl(var(--glow) / 0.22), transparent);
+  }
+
+  /* Linha de brilho no topo de cartões em destaque */
+  .edge-light {
+    background-image: linear-gradient(90deg, transparent, hsl(var(--glow) / 0.7), transparent);
+  }
 }
 
-/* Padrão de grade sutil usado no Hero */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, hsl(var(--primary) / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, hsl(var(--primary) / 0.06) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+/* ==========================================================================
+   Animação do diagrama do hero (SVG)
+   ========================================================================== */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+.flow-line {
+  stroke-dasharray: 4 8;
+  animation: flow 1.6s linear infinite;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2.8s var(--ease-out) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line { animation: none; }
+  .pulse-ring { display: none; }
+  .packet { display: none; }
+}
+
+/* Pacotes de dados que percorrem as conexões do diagrama */
+@keyframes travel {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.packet {
+  offset-rotate: 0deg;
+  animation: travel 3.2s linear infinite;
 }

@@ -35,7 +35,7 @@ app.get('/api/health', (req, res) => {
 
 // Rota para envio de contato
 app.post('/api/contact', async (req, res) => {
-  const { name, email, company, message, website } = req.body || {};
+  const { name, email, company, projectType, message, website } = req.body || {};
 
   // Honeypot: se preenchido, é robô. Responde "sucesso" sem enviar nada.
   if (website) {
@@ -77,6 +77,7 @@ app.post('/api/contact', async (req, res) => {
           <p style="margin: 10px 0;"><strong>👤 Nome:</strong> ${escapeHtml(name)}</p>
           <p style="margin: 10px 0;"><strong>📧 Email:</strong> ${escapeHtml(email)}</p>
           ${company ? `<p style="margin: 10px 0;"><strong>🏢 Empresa:</strong> ${escapeHtml(company)}</p>` : ''}
+          ${projectType ? `<p style="margin: 10px 0;"><strong>🧩 Tipo de projeto:</strong> ${escapeHtml(projectType)}</p>` : ''}
         </div>
         
         <div style="margin: 20px 0; padding: 15px; background-color: #ffffff; border-left: 4px solid #4F46E5;">
